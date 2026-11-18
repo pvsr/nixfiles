@@ -17,7 +17,10 @@ let
         normal = "block";
         select = "underline";
       };
-      lsp.display-inlay-hints = true;
+      lsp = {
+        display-inlay-hints = true;
+        auto-document-highlight = true;
+      };
       end-of-line-diagnostics = "hint";
       inline-diagnostics.cursor-line = "hint";
     };
@@ -33,7 +36,14 @@ let
       C-g = "unindent";
       C-backspace = "delete_word_backward";
     };
-    keys.normal.minus = "file_explorer_in_current_buffer_directory";
+    keys.normal = {
+      minus = "file_explorer_in_current_buffer_directory";
+      "*" = [
+        "move_prev_word_start"
+        "move_next_word_end"
+        "search_selection_detect_word_boundaries"
+      ];
+    };
   };
 in
 {
